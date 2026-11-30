@@ -44,8 +44,6 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 
-# FVM Version Cache
-.fvm/
 .claude/settings.local.json
 
 # Design reference material — local only, not needed to run the app
@@ -55,7 +53,11 @@ app.*.map.json
 
 # Local-only project files (user ruling 2026-08-13)
 pubspec.lock
-.fvmrc
 .vscode/
 CLAUDE.md
 .superpowers/
+# Widget Preview related
+.widget_preview/
+
+# Generated code — regenerate with `dart run build_runner build` (user ruling 2026-11-25)
+*.g.dart
