@@ -2,10 +2,12 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pacepulse/features/home/data/stub_home_repository.dart';
+import 'package:pacepulse/features/home/data/home_repository_provider.dart';
 import 'package:pacepulse/features/home/domain/home_repository.dart';
 import 'package:pacepulse/features/home/domain/home_summary.dart';
 import 'package:pacepulse/features/home/presentation/home_controller.dart';
+import 'package:pacepulse/mock/fixtures/home_fixtures.dart';
+import 'package:pacepulse/mock/repositories/stub_home_repository.dart';
 
 ProviderContainer containerWith(HomeRepository repo) {
   final container = ProviderContainer.test(
@@ -76,7 +78,7 @@ void main() {
   }, timeout: const Timeout(Duration(seconds: 10)));
 
   test('a failed refresh keeps the data already on screen', () async {
-    final repo = _FlakyRepository(StubHomeFixtures.populated);
+    final repo = _FlakyRepository(HomeFixtures.populated);
     final container = containerWith(repo);
     await container.read(homeControllerProvider.future);
 

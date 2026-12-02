@@ -1,36 +1,8 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import '../../core/domain/activity.dart';
+import '../../features/home/domain/daily_rings.dart';
+import '../../features/home/domain/home_summary.dart';
 
-import '../domain/activity.dart';
-import '../domain/daily_rings.dart';
-import '../domain/home_repository.dart';
-import '../domain/home_summary.dart';
-
-part 'stub_home_repository.g.dart';
-
-@Riverpod(keepAlive: true)
-HomeRepository homeRepository(Ref ref) => const StubHomeRepository();
-
-class StubHomeRepository implements HomeRepository {
-  const StubHomeRepository({
-    this.summary,
-    this.latency = const Duration(milliseconds: 700),
-    this.failWith,
-  });
-
-  final HomeSummary? summary;
-  final Duration latency;
-  final Object? failWith;
-
-  @override
-  Future<HomeSummary> load() async {
-    await Future<void>.delayed(latency);
-    final failure = failWith;
-    if (failure != null) throw failure;
-    return summary ?? StubHomeFixtures.populated;
-  }
-}
-
-abstract final class StubHomeFixtures {
+abstract final class HomeFixtures {
   // TODO(flow2): replace with real reads once workouts are recorded.
   // 11 June 2026 is genuinely a Thursday (verified: date.strftime('%A')),
   // matching the handoff artboard's "Thursday 12 June" caption intent — the

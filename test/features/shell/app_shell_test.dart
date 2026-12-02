@@ -5,11 +5,12 @@ import 'package:go_router/go_router.dart';
 import 'package:pacepulse/core/router/app_router.dart';
 import 'package:pacepulse/core/theme/theme.dart';
 import 'package:pacepulse/core/ui/ui.dart';
-import 'package:pacepulse/features/home/data/stub_home_repository.dart';
+import 'package:pacepulse/features/home/data/home_repository_provider.dart';
 import 'package:pacepulse/features/home/presentation/home_screen.dart';
 import 'package:pacepulse/features/onboarding/presentation/splash_screen.dart';
 import 'package:pacepulse/features/shell/presentation/app_shell.dart';
 import 'package:pacepulse/features/shell/presentation/tab_placeholder.dart';
+import 'package:pacepulse/mock/repositories/stub_home_repository.dart';
 
 Future<GoRouter> pumpApp(WidgetTester tester) async {
   // HomeScreen (Task 9) now does a real async load; a zero-latency stub

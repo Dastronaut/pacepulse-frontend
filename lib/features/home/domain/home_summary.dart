@@ -1,4 +1,4 @@
-import 'activity.dart';
+import '../../../core/domain/activity.dart';
 import 'daily_rings.dart';
 import 'home_copy.dart';
 

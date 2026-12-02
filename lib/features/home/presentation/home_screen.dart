@@ -8,7 +8,7 @@ import '../../../core/ui/ui.dart';
 import '../../permissions/domain/permission_kind.dart';
 import '../../permissions/presentation/permission_priming_screen.dart';
 import '../../shell/presentation/tab_placeholder.dart';
-import '../domain/activity.dart';
+import '../../../core/domain/activity.dart';
 import '../domain/daily_rings.dart';
 import '../domain/home_copy.dart';
 import '../domain/home_summary.dart';

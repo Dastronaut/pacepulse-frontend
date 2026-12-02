@@ -1,8 +1,11 @@
 library;
 
-enum BodyOption { female, male, unspecified }
+import '../../../core/domain/unit_system.dart';
+import '../../../core/domain/value_format.dart';
 
-enum UnitSystem { metric, imperial }
+export '../../../core/domain/unit_system.dart';
+
+enum BodyOption { female, male, unspecified }
 
 enum WeekStart { monday, sunday }
 
@@ -49,7 +52,7 @@ abstract final class GoalRules {
   static double maxFor(UnitSystem u) =>
       u == UnitSystem.metric ? metricMax : imperialMax;
 
-  static String unitLabel(UnitSystem u) => u == UnitSystem.metric ? 'km' : 'mi';
+  static String unitLabel(UnitSystem u) => ValueFormat.distanceUnit(u);
 
   static String format(double value) => value == value.roundToDouble()
       ? value.toStringAsFixed(0)

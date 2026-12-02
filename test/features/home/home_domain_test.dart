@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pacepulse/features/home/domain/activity.dart';
+import 'package:pacepulse/core/domain/activity.dart';
 import 'package:pacepulse/features/home/domain/daily_rings.dart';
 import 'package:pacepulse/features/home/domain/home_copy.dart';
 import 'package:pacepulse/features/home/domain/home_summary.dart';

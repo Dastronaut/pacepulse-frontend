@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../data/stub_home_repository.dart';
+import '../data/home_repository_provider.dart';
 import '../domain/home_summary.dart';
 
 part 'home_controller.g.dart';
