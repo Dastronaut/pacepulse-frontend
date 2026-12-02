@@ -9,11 +9,16 @@ import 'package:pacepulse/core/theme/theme.dart';
 import 'package:pacepulse/core/ui/ui.dart';
 import 'package:pacepulse/features/auth/data/session.dart';
 import 'package:pacepulse/features/auth/presentation/auth_landing_screen.dart';
+import 'package:pacepulse/features/home/data/home_repository_provider.dart';
 import 'package:pacepulse/features/home/presentation/home_screen.dart';
 import 'package:pacepulse/features/onboarding/data/onboarding_seen.dart';
 import 'package:pacepulse/features/onboarding/presentation/onboarding_carousel_screen.dart';
 import 'package:pacepulse/features/onboarding/presentation/splash_screen.dart';
+import 'package:pacepulse/mock/repositories/stub_home_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+final _homeStub = homeRepositoryProvider
+    .overrideWithValue(const StubHomeRepository(latency: Duration.zero));
 
 /// Own harness (not PacePulseApp) so reduced motion can be injected via
 /// the app-level builder and providers overridden per test.
@@ -43,7 +48,7 @@ Widget harness({bool reducedMotion = false, List overrides = const []}) {
     // them with a pending-timer error at teardown. No provider here fails
     // outside those tests, so disabling retry is a no-op for everything else.
     retry: (_, _) => null,
-    overrides: overrides.cast(),
+    overrides: [_homeStub, ...overrides].cast(),
     child: MaterialApp.router(
       theme: ppLightTheme(),
       darkTheme: ppDarkTheme(),

@@ -1,4 +1,6 @@
-import 'activity.dart';
+import '../../../core/domain/activity.dart';
+import '../../../core/domain/common_copy.dart';
+import '../../../core/domain/value_format.dart';
 import 'home_copy.dart';
 
 abstract final class ActivityFormat {
@@ -10,16 +12,16 @@ abstract final class ActivityFormat {
     final calories = activity.calories;
 
     if (distanceM != null) {
-      parts.add('${(distanceM / 1000).toStringAsFixed(2)} ${HomeCopy.km}');
+      parts.add(ValueFormat.distance(distanceM));
     }
     if (durationS != null) {
       parts.add(distanceM == null
-          ? '${(durationS / 60).round()} ${HomeCopy.min}'
-          : clock(durationS));
+          ? ValueFormat.minutes(durationS)
+          : ValueFormat.clock(durationS));
     }
-    if (pace != null) parts.add('${clock(pace.round())} /${HomeCopy.km}');
+    if (pace != null) parts.add(ValueFormat.pace(pace));
     if (calories != null && distanceM == null) {
-      parts.add('$calories ${HomeCopy.kcal}');
+      parts.add('$calories ${CommonCopy.kcal}');
     }
     return parts.join(' · ');
   }
@@ -28,12 +30,5 @@ abstract final class ActivityFormat {
       ? HomeDateFormat.relativeDay(activity.startedAt, now)
       : HomeCopy.notSynced;
 
-  static String clock(int seconds) {
-    final h = seconds ~/ 3600;
-    final m = (seconds % 3600) ~/ 60;
-    final s = seconds % 60;
-    final mm = h > 0 ? m.toString().padLeft(2, '0') : m.toString();
-    final ss = s.toString().padLeft(2, '0');
-    return h > 0 ? '$h:$mm:$ss' : '$mm:$ss';
-  }
+  static String clock(int seconds) => ValueFormat.clock(seconds);
 }

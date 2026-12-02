@@ -7,7 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:pacepulse/core/network/connectivity.dart';
 import 'package:pacepulse/core/theme/theme.dart';
 import 'package:pacepulse/core/ui/ui.dart';
-import 'package:pacepulse/features/home/data/stub_home_repository.dart';
+import 'package:pacepulse/features/home/data/home_repository_provider.dart';
 import 'package:pacepulse/features/home/domain/home_copy.dart';
 import 'package:pacepulse/features/home/domain/home_repository.dart';
 import 'package:pacepulse/features/home/domain/home_summary.dart';
@@ -16,6 +16,8 @@ import 'package:pacepulse/features/home/presentation/widgets/home_skeleton.dart'
 import 'package:pacepulse/features/home/presentation/widgets/quick_start.dart';
 import 'package:pacepulse/features/home/presentation/widgets/rings_card.dart';
 import 'package:pacepulse/features/home/presentation/widgets/stats_row.dart';
+import 'package:pacepulse/mock/fixtures/home_fixtures.dart';
+import 'package:pacepulse/mock/repositories/stub_home_repository.dart';
 
 /// Succeeds on its first call and throws [nextThrows] on any later call —
 /// lets a test drive "first load succeeds, then refresh fails" through the
@@ -130,7 +132,7 @@ void main() {
       (tester) async {
     await pumpHome(tester,
         repo: StubHomeRepository(
-            latency: Duration.zero, summary: StubHomeFixtures.firstLaunch));
+            latency: Duration.zero, summary: HomeFixtures.firstLaunch));
     await tester.pump(PPMotion.deliberate);
 
     expect(find.byKey(const Key('home_streak_chip')), findsNothing);
@@ -192,7 +194,7 @@ void main() {
   });
 
   testWidgets('pull to refresh reloads', (tester) async {
-    final repo = _FlakyRepository(StubHomeFixtures.populated);
+    final repo = _FlakyRepository(HomeFixtures.populated);
     await pumpHome(tester, repo: repo);
     await tester.pump(PPMotion.deliberate);
     expect(repo.calls, 1);
@@ -213,7 +215,7 @@ void main() {
   });
 
   testWidgets('a failed refresh keeps the data and says so', (tester) async {
-    final repo = _FlakyRepository(StubHomeFixtures.populated);
+    final repo = _FlakyRepository(HomeFixtures.populated);
     await pumpHome(tester, repo: repo);
     await tester.pump(PPMotion.deliberate);
     await tester.pump();
@@ -238,7 +240,7 @@ void main() {
   testWidgets('Connect Health routes to the health primer', (tester) async {
     await pumpHome(tester,
         repo: StubHomeRepository(
-            latency: Duration.zero, summary: StubHomeFixtures.healthDeclined));
+            latency: Duration.zero, summary: HomeFixtures.healthDeclined));
     await tester.pump(PPMotion.deliberate);
 
     await tester.tap(find.byKey(const Key('home_connect_health')));

@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/presentation/activity_type_icon.dart';
 import '../../../../core/theme/theme.dart';
 import '../../../../core/ui/ui.dart';
-import '../../domain/activity.dart';
+import '../../../../core/domain/activity.dart';
 import '../../domain/home_copy.dart';
 
 const double _tileHeight = 72;
@@ -31,7 +32,7 @@ class QuickStart extends StatelessWidget {
               Expanded(
                 child: _Tile(
                   tileKey: const Key('home_quick_start_run'),
-                  icon: PPIcons.route,
+                  icon: activityTypeIcon(ActivityType.run),
                   label: HomeCopy.run,
                   onTap: () => onStart(ActivityType.run),
                 ),
@@ -40,7 +41,7 @@ class QuickStart extends StatelessWidget {
               Expanded(
                 child: _Tile(
                   tileKey: const Key('home_quick_start_ride'),
-                  icon: PPIcons.bike,
+                  icon: activityTypeIcon(ActivityType.ride),
                   label: HomeCopy.ride,
                   onTap: () => onStart(ActivityType.ride),
                 ),
@@ -49,7 +50,7 @@ class QuickStart extends StatelessWidget {
               Expanded(
                 child: _Tile(
                   tileKey: const Key('home_quick_start_gym'),
-                  icon: PPIcons.dumbbell,
+                  icon: activityTypeIcon(ActivityType.gym),
                   label: HomeCopy.gym,
                   onTap: () => onStart(ActivityType.gym),
                 ),

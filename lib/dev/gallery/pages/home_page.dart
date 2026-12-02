@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../../core/theme/theme.dart';
 import '../../../core/ui/ui.dart';
-import '../../../features/home/data/stub_home_repository.dart';
 import '../../../features/home/domain/home_copy.dart';
 import '../../../features/home/presentation/widgets/home_header.dart';
 import '../../../features/home/presentation/widgets/home_skeleton.dart';
@@ -10,6 +9,7 @@ import '../../../features/home/presentation/widgets/quick_start.dart';
 import '../../../features/home/presentation/widgets/recent_section.dart';
 import '../../../features/home/presentation/widgets/rings_card.dart';
 import '../../../features/home/presentation/widgets/stats_row.dart';
+import '../../../mock/fixtures/home_fixtures.dart';
 import '../gallery.dart';
 
 final _now = DateTime(2026, 6, 11, 9, 41);
@@ -41,7 +41,7 @@ class HomeGalleryPage extends StatelessWidget {
           title: sectionTitles[0],
           child: _Frame(
             child: HomeHeader(
-              summary: StubHomeFixtures.populated,
+              summary: HomeFixtures.populated,
               offline: false,
               now: _now,
             ),
@@ -51,7 +51,7 @@ class HomeGalleryPage extends StatelessWidget {
           title: sectionTitles[1],
           child: _Frame(
             child: HomeHeader(
-              summary: StubHomeFixtures.firstLaunch,
+              summary: HomeFixtures.firstLaunch,
               offline: false,
               now: _now,
             ),
@@ -61,7 +61,7 @@ class HomeGalleryPage extends StatelessWidget {
           title: sectionTitles[2],
           child: _Frame(
             child: HomeHeader(
-              summary: StubHomeFixtures.offlineCached,
+              summary: HomeFixtures.offlineCached,
               offline: true,
               now: _now,
             ),
@@ -69,26 +69,26 @@ class HomeGalleryPage extends StatelessWidget {
         ),
         GallerySection(
           title: sectionTitles[3],
-          child: _Frame(child: RingsCard(rings: StubHomeFixtures.populated.rings)),
+          child: _Frame(child: RingsCard(rings: HomeFixtures.populated.rings)),
         ),
         GallerySection(
           title: sectionTitles[4],
           child: _Frame(
-            child: RingsCard(rings: StubHomeFixtures.healthDeclined.rings),
+            child: RingsCard(rings: HomeFixtures.healthDeclined.rings),
           ),
         ),
         GallerySection(
           title: sectionTitles[5],
-          child: _Frame(child: RingsCard(rings: StubHomeFixtures.firstLaunch.rings)),
+          child: _Frame(child: RingsCard(rings: HomeFixtures.firstLaunch.rings)),
         ),
         GallerySection(
           title: sectionTitles[6],
-          child: _Frame(child: StatsRow(summary: StubHomeFixtures.populated)),
+          child: _Frame(child: StatsRow(summary: HomeFixtures.populated)),
         ),
         GallerySection(
           title: sectionTitles[7],
           child: _Frame(
-            child: StatsRow(summary: StubHomeFixtures.healthDeclined),
+            child: StatsRow(summary: HomeFixtures.healthDeclined),
           ),
         ),
         GallerySection(
@@ -99,7 +99,7 @@ class HomeGalleryPage extends StatelessWidget {
           title: sectionTitles[9],
           child: _Frame(
             child: RecentSection(
-              recent: StubHomeFixtures.populated.recent,
+              recent: HomeFixtures.populated.recent,
               now: _now,
               onViewAll: () {},
               onOpen: (_) {},
@@ -111,7 +111,7 @@ class HomeGalleryPage extends StatelessWidget {
           title: sectionTitles[10],
           child: _Frame(
             child: RecentSection(
-              recent: StubHomeFixtures.firstLaunch.recent,
+              recent: HomeFixtures.firstLaunch.recent,
               now: _now,
               onViewAll: () {},
               onOpen: (_) {},

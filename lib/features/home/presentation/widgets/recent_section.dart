@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/presentation/activity_type_icon.dart';
 import '../../../../core/theme/theme.dart';
 import '../../../../core/ui/ui.dart';
-import '../../domain/activity.dart';
+import '../../../../core/domain/activity.dart';
 import '../../domain/activity_format.dart';
 import '../../domain/home_copy.dart';
 
@@ -21,13 +22,6 @@ class RecentSection extends StatelessWidget {
   final VoidCallback onViewAll;
   final ValueChanged<Activity> onOpen;
   final VoidCallback onStartFirst;
-
-  IconData _icon(ActivityType type) => switch (type) {
-        ActivityType.run => PPIcons.route,
-        ActivityType.ride => PPIcons.bike,
-        ActivityType.walk => PPIcons.footprints,
-        ActivityType.gym => PPIcons.dumbbell,
-      };
 
   @override
   Widget build(BuildContext context) {
@@ -86,7 +80,7 @@ class RecentSection extends StatelessWidget {
                 bottom: PPSpacing.gapStack,
               ),
               child: PPWorkoutCard(
-                icon: _icon(activity.type),
+                icon: activityTypeIcon(activity.type),
                 title: activity.title,
                 meta: ActivityFormat.meta(activity, now),
                 stats: ActivityFormat.stats(activity),

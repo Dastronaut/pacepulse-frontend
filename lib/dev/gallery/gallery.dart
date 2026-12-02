@@ -8,6 +8,7 @@ import 'pages/foundations_page.dart';
 import 'pages/home_page.dart';
 import 'pages/inputs_page.dart';
 import 'pages/navigation_page.dart';
+import 'pages/routes_page.dart';
 import 'pages/specialized_page.dart';
 import 'pages/status_page.dart';
 import 'pages/wizard_page.dart';
@@ -27,6 +28,7 @@ final Map<String, WidgetBuilder> galleryPages = {
   'Auth': (_) => const AuthGalleryPage(),
   'Wizard': (_) => const WizardGalleryPage(),
   'Home': (_) => const HomeGalleryPage(),
+  'Routes': (_) => const RoutesGalleryPage(),
 };
 
 class GalleryScreen extends StatefulWidget {

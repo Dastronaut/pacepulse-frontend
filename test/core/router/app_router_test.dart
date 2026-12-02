@@ -9,6 +9,7 @@ import 'package:pacepulse/features/auth/presentation/auth_landing_screen.dart';
 import 'package:pacepulse/features/auth/presentation/reset_password_screen.dart';
 import 'package:pacepulse/features/auth/presentation/sign_in_screen.dart';
 import 'package:pacepulse/features/auth/presentation/sign_up_screen.dart';
+import 'package:pacepulse/features/home/data/home_repository_provider.dart';
 import 'package:pacepulse/features/home/presentation/home_screen.dart';
 import 'package:pacepulse/features/onboarding/data/onboarding_seen.dart';
 import 'package:pacepulse/features/onboarding/domain/profile_draft.dart';
@@ -18,7 +19,12 @@ import 'package:pacepulse/features/permissions/domain/permission_kind.dart';
 import 'package:pacepulse/features/permissions/presentation/permission_priming_screen.dart';
 import 'package:pacepulse/features/onboarding/presentation/splash_screen.dart';
 import 'package:pacepulse/main.dart';
+import 'package:pacepulse/mock/repositories/stub_home_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+final _homeStub = homeRepositoryProvider.overrideWithValue(
+  const StubHomeRepository(latency: Duration.zero),
+);
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -40,7 +46,10 @@ void main() {
     // Seed seen=true so splash routes to auth, not carousel.
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [onboardingSeenProvider.overrideWith((ref) async => true)],
+        overrides: [
+          onboardingSeenProvider.overrideWith((ref) async => true),
+          _homeStub,
+        ],
         child: const PacePulseApp(),
       ),
     );
@@ -57,7 +66,10 @@ void main() {
     // Seed seen=true so splash routes to auth, not carousel.
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [onboardingSeenProvider.overrideWith((ref) async => true)],
+        overrides: [
+          onboardingSeenProvider.overrideWith((ref) async => true),
+          _homeStub,
+        ],
         child: const PacePulseApp(),
       ),
     );
@@ -77,7 +89,10 @@ void main() {
     // Seed seen=true so splash routes to auth, not carousel.
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [onboardingSeenProvider.overrideWith((ref) async => true)],
+        overrides: [
+          onboardingSeenProvider.overrideWith((ref) async => true),
+          _homeStub,
+        ],
         child: const PacePulseApp(),
       ),
     );
@@ -96,7 +111,10 @@ void main() {
     // Seed seen=true so splash routes to auth, not carousel.
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [onboardingSeenProvider.overrideWith((ref) async => true)],
+        overrides: [
+          onboardingSeenProvider.overrideWith((ref) async => true),
+          _homeStub,
+        ],
         child: const PacePulseApp(),
       ),
     );
@@ -116,7 +134,10 @@ void main() {
     // Seed seen=true so splash routes to auth, not carousel.
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [onboardingSeenProvider.overrideWith((ref) async => true)],
+        overrides: [
+          onboardingSeenProvider.overrideWith((ref) async => true),
+          _homeStub,
+        ],
         child: const PacePulseApp(),
       ),
     );
@@ -128,7 +149,10 @@ void main() {
     // Seed seen=true so splash routes to auth, not carousel.
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [onboardingSeenProvider.overrideWith((ref) async => true)],
+        overrides: [
+          onboardingSeenProvider.overrideWith((ref) async => true),
+          _homeStub,
+        ],
         child: const PacePulseApp(),
       ),
     );
@@ -148,7 +172,10 @@ void main() {
   ) async {
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [onboardingSeenProvider.overrideWith((ref) async => true)],
+        overrides: [
+          onboardingSeenProvider.overrideWith((ref) async => true),
+          _homeStub,
+        ],
         child: const PacePulseApp(),
       ),
     );
@@ -173,7 +200,10 @@ void main() {
     (tester) async {
       await tester.pumpWidget(
         ProviderScope(
-          overrides: [onboardingSeenProvider.overrideWith((ref) async => true)],
+          overrides: [
+            onboardingSeenProvider.overrideWith((ref) async => true),
+            _homeStub,
+          ],
           child: const PacePulseApp(),
         ),
       );
@@ -199,7 +229,10 @@ void main() {
   testWidgets('/wizard resolves to the profile wizard', (tester) async {
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [onboardingSeenProvider.overrideWith((ref) async => true)],
+        overrides: [
+          onboardingSeenProvider.overrideWith((ref) async => true),
+          _homeStub,
+        ],
         child: const PacePulseApp(),
       ),
     );
@@ -215,7 +248,10 @@ void main() {
   ) async {
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [onboardingSeenProvider.overrideWith((ref) async => true)],
+        overrides: [
+          onboardingSeenProvider.overrideWith((ref) async => true),
+          _homeStub,
+        ],
         child: const PacePulseApp(),
       ),
     );
@@ -235,7 +271,10 @@ void main() {
     // A stale or hand-typed deep link is untrusted input.
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [onboardingSeenProvider.overrideWith((ref) async => true)],
+        overrides: [
+          onboardingSeenProvider.overrideWith((ref) async => true),
+          _homeStub,
+        ],
         child: const PacePulseApp(),
       ),
     );
@@ -252,7 +291,10 @@ void main() {
     // loading, so the submit button is found by key, never by text.
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [onboardingSeenProvider.overrideWith((ref) async => true)],
+        overrides: [
+          onboardingSeenProvider.overrideWith((ref) async => true),
+          _homeStub,
+        ],
         child: const PacePulseApp(),
       ),
     );
@@ -286,7 +328,10 @@ void main() {
       // is reachable from the shell's own test harness, which has no router.
       await tester.pumpWidget(
         ProviderScope(
-          overrides: [onboardingSeenProvider.overrideWith((ref) async => true)],
+          overrides: [
+            onboardingSeenProvider.overrideWith((ref) async => true),
+            _homeStub,
+          ],
           child: const PacePulseApp(),
         ),
       );

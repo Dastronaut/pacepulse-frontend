@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pacepulse/features/home/data/stub_home_repository.dart';
+import 'package:pacepulse/mock/fixtures/home_fixtures.dart';
+import 'package:pacepulse/mock/repositories/stub_home_repository.dart';
 
 void main() {
   test('the populated fixture matches the default artboard', () async {
@@ -20,7 +21,7 @@ void main() {
   });
 
   test('the first-launch fixture has no history and no streak', () async {
-    final repo = StubHomeRepository(summary: StubHomeFixtures.firstLaunch);
+    final repo = StubHomeRepository(summary: HomeFixtures.firstLaunch);
     final summary = await repo.load();
 
     expect(summary.isFirstLaunch, isTrue);
@@ -30,7 +31,7 @@ void main() {
   });
 
   test('the health-declined fixture nulls steps and resting HR', () async {
-    final repo = StubHomeRepository(summary: StubHomeFixtures.healthDeclined);
+    final repo = StubHomeRepository(summary: HomeFixtures.healthDeclined);
     final summary = await repo.load();
 
     expect(summary.rings.hasSteps, isFalse);
@@ -39,7 +40,7 @@ void main() {
   });
 
   test('the offline-cached fixture carries an unsynced workout', () async {
-    final repo = StubHomeRepository(summary: StubHomeFixtures.offlineCached);
+    final repo = StubHomeRepository(summary: HomeFixtures.offlineCached);
     final summary = await repo.load();
 
     expect(summary.lastSyncedAt, isNotNull);

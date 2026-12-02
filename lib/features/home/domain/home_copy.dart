@@ -1,3 +1,6 @@
+import '../../../core/domain/common_copy.dart';
+import '../../../core/domain/day_format.dart';
+
 abstract final class HomeCopy {
   static const title = 'Home';
   static const welcome = 'Welcome';
@@ -5,13 +8,13 @@ abstract final class HomeCopy {
   static const move = 'Move';
   static const exercise = 'Exercise';
   static const steps = 'Steps';
-  static const kcal = 'kcal';
-  static const min = 'min';
+  static const kcal = CommonCopy.kcal;
+  static const min = CommonCopy.min;
 
   static const thisWeek = 'This week';
   static const restingHr = 'Resting HR';
-  static const km = 'km';
-  static const bpm = 'bpm';
+  static const km = CommonCopy.km;
+  static const bpm = CommonCopy.bpm;
   static const vsLastWeek = 'vs last week';
   static const trendNoComparison = '– steady';
   static const hrSteady = '– steady';
@@ -44,34 +47,7 @@ abstract final class HomeCopy {
 }
 
 abstract final class HomeDateFormat {
-  // TODO(l10n): English-only until localization lands; intl is not a dependency.
-  static const _weekdays = [
-    'Monday',
-    'Tuesday',
-    'Wednesday',
-    'Thursday',
-    'Friday',
-    'Saturday',
-    'Sunday',
-  ];
-
-  static const _months = [
-    'January',
-    'February',
-    'March',
-    'April',
-    'May',
-    'June',
-    'July',
-    'August',
-    'September',
-    'October',
-    'November',
-    'December',
-  ];
-
-  static String dayLine(DateTime date) =>
-      '${_weekdays[date.weekday - 1]} ${date.day} ${_months[date.month - 1]}';
+  static String dayLine(DateTime date) => DayFormat.dayLine(date);
 
   static String syncedAgo(Duration age) {
     if (age.inMinutes < 1) return 'synced just now';
@@ -80,13 +56,6 @@ abstract final class HomeDateFormat {
     return 'synced ${age.inDays} d ago';
   }
 
-  static String relativeDay(DateTime at, DateTime now) {
-    final days = DateTime(now.year, now.month, now.day)
-        .difference(DateTime(at.year, at.month, at.day))
-        .inDays;
-    if (days == 0) return 'today';
-    if (days == 1) return 'yesterday';
-    if (days < 7) return _weekdays[at.weekday - 1];
-    return dayLine(at);
-  }
+  static String relativeDay(DateTime at, DateTime now) =>
+      DayFormat.relativeDay(at, now);
 }

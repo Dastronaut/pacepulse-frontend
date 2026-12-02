@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart' show kDebugMode;
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -14,7 +15,9 @@ import '../../features/onboarding/presentation/splash_screen.dart';
 import '../../features/permissions/domain/permission_kind.dart';
 import '../../features/permissions/presentation/permission_priming_screen.dart';
 import '../../features/shell/presentation/app_shell.dart';
+import '../../features/shell/presentation/route_placeholder_screen.dart';
 import '../../features/shell/presentation/tab_placeholder.dart';
+import 'designed_routes.dart';
 
 part 'app_router.g.dart';
 
@@ -103,6 +106,24 @@ GoRouter appRouter(Ref ref) {
           ]),
         ],
       ),
+      // Top-level, so every designed screen sits on the root navigator above
+      // the shell and its bottom nav.
+      for (final route in designedRoutes)
+        GoRoute(
+          path: route.path,
+          redirect: route.redirect,
+          pageBuilder: (context, state) => MaterialPage<void>(
+            key: state.pageKey,
+            fullscreenDialog: route.presentation == RoutePresentation.modal,
+            child: route.builder?.call(context, state) ??
+                RoutePlaceholderScreen(
+                  title: route.title,
+                  flow: route.flow,
+                  location: state.uri.toString(),
+                  modal: route.presentation == RoutePresentation.modal,
+                ),
+          ),
+        ),
       if (kDebugMode)
         GoRoute(
           path: GalleryScreen.path,
