@@ -17,6 +17,7 @@ class _InputsGalleryPageState extends State<InputsGalleryPage> {
   final TextEditingController _errorController = TextEditingController();
   bool _notificationsEnabled = false;
   bool _darkModeEnabled = true;
+  bool _onlyPrs = false;
 
   @override
   void dispose() {
@@ -113,6 +114,41 @@ class _InputsGalleryPageState extends State<InputsGalleryPage> {
               PPSettingsRow.plain(
                 icon: PPIcons.user,
                 title: 'Profile',
+                onTap: () {},
+              ),
+            ],
+          ),
+        ),
+        GallerySection(
+          title: 'PPToggle (standalone)',
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                'Only personal records',
+                style: Theme.of(context).textTheme.bodyMedium,
+              ),
+              PPToggle(
+                value: _onlyPrs,
+                onChanged: (v) => setState(() => _onlyPrs = v),
+                semanticLabel: 'Only personal records',
+              ),
+            ],
+          ),
+        ),
+        GallerySection(
+          title: 'PPSettingsGroup (inset 16)',
+          child: PPSettingsGroup(
+            dividerInset: 16,
+            children: [
+              PPSettingsRow.plain(
+                icon: PPIcons.user,
+                title: 'Profile',
+                onTap: () {},
+              ),
+              PPSettingsRow.plain(
+                icon: PPIcons.bell,
+                title: 'Alerts',
                 onTap: () {},
               ),
             ],

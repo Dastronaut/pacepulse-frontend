@@ -15,6 +15,9 @@ class PPPressable extends StatefulWidget {
     required this.child,
     this.onPressed,
     this.onLongPress,
+    this.onLongPressStart,
+    this.onLongPressEnd,
+    this.onLongPressCancel,
     this.enabled = true,
     this.semanticLabel,
     this.onHighlightChanged,
@@ -23,6 +26,16 @@ class PPPressable extends StatefulWidget {
   final Widget child;
   final VoidCallback? onPressed;
   final VoidCallback? onLongPress;
+
+  /// Press-and-hold begin/end/cancel, for hold-to-repeat controls. Callers
+  /// passing none of the three are unaffected. Opting in adds a long-press
+  /// recognizer: it cancels the tap highlight once the hold is accepted and
+  /// exposes a long-press semantics action. A pointer cancel after
+  /// acceptance (e.g. a route push mid-hold) fires [onLongPressCancel], never
+  /// [onLongPressEnd].
+  final VoidCallback? onLongPressStart;
+  final VoidCallback? onLongPressEnd;
+  final VoidCallback? onLongPressCancel;
   final bool enabled;
   final String? semanticLabel;
 
@@ -67,6 +80,13 @@ class _PPPressableState extends State<PPPressable> {
           onTapUp: _interactive ? (_) => _setDown(false) : null,
           onTap: widget.enabled ? widget.onPressed : null,
           onLongPress: widget.enabled ? widget.onLongPress : null,
+          onLongPressStart: widget.enabled && widget.onLongPressStart != null
+              ? (_) => widget.onLongPressStart!()
+              : null,
+          onLongPressEnd: widget.enabled && widget.onLongPressEnd != null
+              ? (_) => widget.onLongPressEnd!()
+              : null,
+          onLongPressCancel: widget.enabled ? widget.onLongPressCancel : null,
           child: AnimatedScale(
             scale: _down ? 0.97 : 1.0,
             duration: PPMotion.instant,

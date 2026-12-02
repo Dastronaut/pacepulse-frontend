@@ -3,15 +3,21 @@ import 'package:flutter/material.dart';
 import '../../theme/theme.dart';
 import '../foundations/pp_icon.dart';
 import '../foundations/pp_pressable.dart';
+import 'pp_toggle.dart';
 
 enum _RowKind { toggle, value, plain }
 
 /// Settings list card (D1-C2): clipped lg card with inset hairlines.
 /// D1-C2: divider inset 54 = icon 24 + gap 14 + pad 16 (human ruling 2026-08-03: spec literals with documented provenance).
 class PPSettingsGroup extends StatelessWidget {
-  const PPSettingsGroup({super.key, required this.children});
+  const PPSettingsGroup({
+    super.key,
+    required this.children,
+    this.dividerInset = 54,
+  });
 
   final List<Widget> children;
+  final double dividerInset;
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +42,7 @@ class PPSettingsGroup extends StatelessWidget {
                 if (i > 0)
                   Padding(
                     key: Key('pp_settings_divider_$i'),
-                    padding: const EdgeInsets.only(left: 54),
+                    padding: EdgeInsets.only(left: dividerInset),
                     child: Divider(
                       height: PPBorders.hairline,
                       thickness: PPBorders.hairline,
@@ -115,7 +121,7 @@ class PPSettingsRow extends StatelessWidget {
             const SizedBox(width: 14),
             Expanded(child: Text(title, style: theme.textTheme.bodyMedium)),
             switch (_kind) {
-              _RowKind.toggle => _PPToggle(value: _value),
+              _RowKind.toggle => PPToggle(value: _value),
               _RowKind.value => Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -161,42 +167,5 @@ class PPSettingsRow extends StatelessWidget {
       return Semantics(toggled: _value, child: pressable);
     }
     return pressable;
-  }
-}
-
-/// D1-C2: 52×32 pill, 24px knob inset 4 (human ruling 2026-08-03: spec literals with documented provenance).
-class _PPToggle extends StatelessWidget {
-  const _PPToggle({required this.value});
-
-  final bool value;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return AnimatedContainer(
-      key: const Key('pp_toggle_track'),
-      duration: PPMotion.fast,
-      curve: PPMotion.standard,
-      width: 52,
-      height: 32,
-      padding: const EdgeInsets.all(4),
-      decoration: BoxDecoration(
-        color: value ? scheme.primary : scheme.outline,
-        borderRadius: BorderRadius.circular(PPRadius.pill),
-      ),
-      child: AnimatedAlign(
-        duration: PPMotion.fast,
-        curve: PPMotion.standard,
-        alignment: value ? Alignment.centerRight : Alignment.centerLeft,
-        child: Container(
-          width: 24,
-          height: 24,
-          decoration: BoxDecoration(
-            color: value ? scheme.onPrimary : scheme.onSurfaceVariant,
-            shape: BoxShape.circle,
-          ),
-        ),
-      ),
-    );
   }
 }

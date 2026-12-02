@@ -7,7 +7,7 @@ import '../status/pp_chip.dart';
 
 enum _AppBarVariant { standard, large, live }
 
-/// App bar variants (D1-D2): `.standard` (centred h3 title, 44px back),
+/// App bar variants (D1-D2): `.standard` (centred h3 title, 44px back or close X),
 /// `.large` (bottom-left h1 title), `.live` (LIVE chip + left title +
 /// trailing X).
 ///
@@ -22,10 +22,11 @@ class PPAppBar extends StatelessWidget implements PreferredSizeWidget {
     super.key,
     required this.title,
     this.onBack,
+    this.onClose,
     this.trailing,
     this.scrolledUnder = false,
-  }) : _variant = _AppBarVariant.standard,
-       onClose = null;
+  }) : assert(onBack == null || onClose == null),
+       _variant = _AppBarVariant.standard;
 
   const PPAppBar.large({
     super.key,
@@ -88,7 +89,13 @@ class PPAppBar extends StatelessWidget implements PreferredSizeWidget {
       child: switch (_variant) {
         _AppBarVariant.standard => Row(
           children: [
-            if (onBack != null)
+            if (onClose != null)
+              PPIconButton(
+                icon: PPIcons.x,
+                onPressed: onClose,
+                semanticLabel: 'Close',
+              )
+            else if (onBack != null)
               PPIconButton(
                 icon: PPIcons.chevronLeft,
                 onPressed: onBack,

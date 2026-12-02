@@ -35,6 +35,7 @@ export 'data/pp_leaderboard_row.dart';
 export 'inputs/pp_text_field.dart';
 export 'inputs/pp_choice_pills.dart';
 export 'inputs/pp_settings_row.dart';
+export 'inputs/pp_toggle.dart';
 export 'navigation/pp_bottom_nav_bar.dart';
 export 'navigation/pp_app_bar.dart';
 export 'navigation/pp_sheet.dart';

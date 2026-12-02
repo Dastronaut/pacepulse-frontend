@@ -4,10 +4,12 @@ import '../../theme/theme.dart';
 import '../foundations/pp_icon.dart';
 import '../foundations/pp_pressable.dart';
 
-enum PPIconButtonStyle { quiet, tonal, filled }
+enum PPIconButtonStyle { quiet, tonal, filled, tonalAccent }
 
 /// 44x44 round icon button (D1-A4). quiet = transparent/accent icon;
-/// tonal = surface step fill; filled = Ember/onPrimary. Quiet gains the
+/// tonal = surface step fill; filled = Ember/onPrimary; tonalAccent = sheet
+/// fill (dark surfaceContainerHigh / light surfaceContainer, no shadow) with
+/// an accent icon (Flow 4 Lobby copy, Flow 7 Friends zap). Quiet gains the
 /// tonal fill while pressed.
 ///
 /// Geometry: 44×44 circle (44px = PPSpacing.tapMin per D1-A4, human 2026-08-03).
@@ -51,6 +53,10 @@ class _PPIconButtonState extends State<PPIconButton> {
         bg = scheme.surfaceContainerHigh;
         fg = enabled ? scheme.onSurface : pp.onSurfaceDisabled;
         if (!dark) shadow = pp.shadow1;
+      case PPIconButtonStyle.tonalAccent:
+        // Light surfaceContainerHigh is #FFFFFF and vanishes on white cards.
+        bg = dark ? scheme.surfaceContainerHigh : scheme.surfaceContainer;
+        fg = enabled ? pp.accentText : pp.onSurfaceDisabled;
       case PPIconButtonStyle.filled:
         bg = enabled
             ? scheme.primary

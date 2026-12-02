@@ -64,6 +64,22 @@ class ActionsGalleryPage extends StatelessWidget {
               ]),
         ),
         GallerySection(
+          title: 'PPIconButton (tonal accent)',
+          child: Wrap(spacing: PPSpacing.s3, runSpacing: PPSpacing.s3,
+              children: [
+                PPIconButton(
+                    icon: PPIcons.share2,
+                    style: PPIconButtonStyle.tonalAccent,
+                    onPressed: () {}),
+                PPIconButton(
+                    icon: PPIcons.zap,
+                    style: PPIconButtonStyle.tonalAccent,
+                    onPressed: () {}),
+                const PPIconButton(
+                    icon: PPIcons.zap, style: PPIconButtonStyle.tonalAccent),
+              ]),
+        ),
+        GallerySection(
           title: 'PPStartFab',
           child: Wrap(spacing: PPSpacing.s3, runSpacing: PPSpacing.s3,
               children: [

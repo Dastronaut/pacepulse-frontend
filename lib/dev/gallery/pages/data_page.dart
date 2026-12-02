@@ -85,6 +85,77 @@ class DataGalleryPage extends StatelessWidget {
           ),
         ),
         const GallerySection(
+          title: 'PPStatTile (standalone)',
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _StatGrid(
+                tiles: [
+                  PPStatTile(
+                    label: 'Distance',
+                    value: '5.21',
+                    unit: 'km',
+                    surface: PPStatTileSurface.standalone,
+                  ),
+                  PPStatTile(
+                    label: 'Time',
+                    value: '28:41',
+                    surface: PPStatTileSurface.standalone,
+                  ),
+                  PPStatTile(
+                    label: 'Avg pace',
+                    value: '5:31',
+                    unit: '/km',
+                    surface: PPStatTileSurface.standalone,
+                    accentValue: true,
+                  ),
+                  PPStatTile(
+                    label: 'Calories',
+                    value: '486',
+                    surface: PPStatTileSurface.standalone,
+                  ),
+                ],
+              ),
+              SizedBox(height: 16),
+              _StatGrid(
+                tiles: [
+                  PPStatTile(
+                    label: 'Distance',
+                    value: '142.6',
+                    unit: 'km',
+                    sub: '▲ 8% vs May',
+                    subTone: PPStatTone.positive,
+                    surface: PPStatTileSurface.standalone,
+                  ),
+                  PPStatTile(
+                    label: 'Workouts',
+                    value: '18',
+                    sub: '– same as May',
+                    surface: PPStatTileSurface.standalone,
+                  ),
+                  PPStatTile(
+                    label: 'Avg pace',
+                    value: '5:31',
+                    unit: '/km',
+                    sub: '▲ 0:12 faster',
+                    subTone: PPStatTone.positive,
+                    surface: PPStatTileSurface.standalone,
+                  ),
+                  PPStatTile(
+                    label: 'Elevation',
+                    value: '1,240',
+                    unit: 'm',
+                    sub: '▼ 6% vs May',
+                    subTone: PPStatTone.loss,
+                    surface: PPStatTileSurface.standalone,
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+        const GallerySection(
           title: 'PPWorkoutCard',
           child: PPWorkoutCard(
             icon: PPIcons.footprints,
@@ -219,6 +290,36 @@ class DataGalleryPage extends StatelessWidget {
           ),
         ),
         const GallerySection(
+          title: 'PPAvatar sizes + self',
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              PPAvatar(initials: 'DN', size: PPAvatarSize.s72),
+              SizedBox(width: 16),
+              PPAvatar(initials: 'MK', size: PPAvatarSize.s44),
+              SizedBox(width: 16),
+              PPAvatar(initials: 'AL', size: PPAvatarSize.s36),
+              SizedBox(width: 16),
+              PPAvatar(
+                initials: 'DN',
+                size: PPAvatarSize.s36,
+                tone: PPAvatarTone.self,
+              ),
+              SizedBox(width: 16),
+              PPAvatar(
+                initials: 'DN',
+                size: PPAvatarSize.s44,
+                tone: PPAvatarTone.self,
+                premium: true,
+              ),
+            ],
+          ),
+        ),
+        const GallerySection(
+          title: 'PPStepper (hold to repeat)',
+          child: _HoldStepperDemo(),
+        ),
+        const GallerySection(
           title: 'PPLeaderboardRow',
           child: Column(
             children: [
@@ -250,6 +351,62 @@ class DataGalleryPage extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+class _StatGrid extends StatelessWidget {
+  const _StatGrid({required this.tiles});
+
+  final List<Widget> tiles;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (var i = 0; i < tiles.length; i += 2) ...[
+          if (i > 0) const SizedBox(height: 8),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(child: tiles[i]),
+              const SizedBox(width: 8),
+              Expanded(child: tiles[i + 1]),
+            ],
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+class _HoldStepperDemo extends StatefulWidget {
+  const _HoldStepperDemo();
+
+  @override
+  State<_HoldStepperDemo> createState() => _HoldStepperDemoState();
+}
+
+class _HoldStepperDemoState extends State<_HoldStepperDemo> {
+  static const _step = 0.5;
+  static const _min = 0.5;
+  static const _max = 42.0;
+
+  double _km = 5.0;
+
+  @override
+  Widget build(BuildContext context) {
+    return PPStepper(
+      valueLabel: _km.toStringAsFixed(2),
+      unit: ' km',
+      holdToRepeat: true,
+      onDecrement: _km > _min
+          ? () => setState(() => _km = (_km - _step).clamp(_min, _max))
+          : null,
+      onIncrement: _km < _max
+          ? () => setState(() => _km = (_km + _step).clamp(_min, _max))
+          : null,
     );
   }
 }

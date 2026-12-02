@@ -45,6 +45,10 @@ class NavigationGalleryPage extends StatelessWidget {
             trailing: const PPAvatar(initials: 'JD', size: PPAvatarSize.s32),
           ),
         ),
+        GallerySection(
+          title: 'PPAppBar - standard with close',
+          child: PPAppBar.standard(title: 'Start workout', onClose: () {}),
+        ),
         const GallerySection(
           title: 'PPAppBar - large',
           child: PPAppBar.large(title: 'Challenges'),
