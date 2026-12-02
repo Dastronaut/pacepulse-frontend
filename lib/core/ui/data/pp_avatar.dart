@@ -3,8 +3,11 @@ import 'package:flutter/material.dart';
 import '../../theme/theme.dart';
 
 enum PPAvatarSize {
+  s72(72),
   s48(48),
+  s44(44),
   s40(40),
+  s36(36),
   s32(32),
   s24(24);
 
@@ -12,9 +15,13 @@ enum PPAvatarSize {
   final double dp;
 }
 
+enum PPAvatarTone { standard, self }
+
 /// Round avatar (D1-B11): initials or photo; premium = 2px Ember ring.
-/// Geometry: 48/40/32/24 dp; dark: surfaceContainerHighest bg, light: surfaceContainer + hairline.
-/// Provenance: D1-B11 + human ruling 2026-08-03.
+/// Geometry: 72/48/44/40/36/32/24 dp; dark: surfaceContainerHighest bg, light: surfaceContainer + hairline.
+/// Self tone: primaryContainer bg, onPrimaryContainer w700 initials, no hairline.
+/// Provenance: D1-B11 + human ruling 2026-08-03; 36 (Flow 4 Lobby, self 700),
+/// 44 (Flow 7 Friends), 72 (Flow 6 Profile) from the sheets.
 class PPAvatar extends StatelessWidget {
   const PPAvatar({
     super.key,
@@ -22,22 +29,28 @@ class PPAvatar extends StatelessWidget {
     this.image,
     this.size = PPAvatarSize.s40,
     this.premium = false,
+    this.tone = PPAvatarTone.standard,
   });
 
   final String? initials;
   final ImageProvider? image;
   final PPAvatarSize size;
   final bool premium;
+  final PPAvatarTone tone;
 
   TextStyle _initialsStyle(ThemeData theme) {
     final base = switch (size) {
+      PPAvatarSize.s72 => theme.textTheme.headlineSmall!,
       PPAvatarSize.s48 => theme.textTheme.bodyMedium!,
-      PPAvatarSize.s40 => theme.textTheme.bodySmall!,
+      PPAvatarSize.s44 || PPAvatarSize.s40 => theme.textTheme.bodySmall!,
       _ => theme.textTheme.labelMedium!,
     };
+    final self = tone == PPAvatarTone.self;
     return base.copyWith(
-        fontWeight: FontWeight.w600,
-        color: theme.colorScheme.onSurfaceVariant);
+        fontWeight: self ? FontWeight.w700 : FontWeight.w600,
+        color: self
+            ? theme.colorScheme.onPrimaryContainer
+            : theme.colorScheme.onSurfaceVariant);
   }
 
   @override
@@ -45,21 +58,25 @@ class PPAvatar extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final dark = theme.brightness == Brightness.dark;
+    final self = tone == PPAvatarTone.self;
 
     return Container(
       key: initials != null ? Key('pp_avatar_$initials') : null,
       width: size.dp,
       height: size.dp,
       decoration: BoxDecoration(
-        color:
-            dark ? scheme.surfaceContainerHighest : scheme.surfaceContainer,
+        color: self
+            ? scheme.primaryContainer
+            : dark
+                ? scheme.surfaceContainerHighest
+                : scheme.surfaceContainer,
         shape: BoxShape.circle,
         image: image != null
             ? DecorationImage(image: image!, fit: BoxFit.cover)
             : null,
         border: premium
             ? Border.all(color: scheme.primary, width: PPBorders.strong)
-            : dark
+            : dark || self
                 ? null
                 : Border.all(
                     color: scheme.outlineVariant,

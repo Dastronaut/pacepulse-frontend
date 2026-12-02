@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../../theme/theme.dart';
@@ -17,6 +19,7 @@ class PPStepper extends StatelessWidget {
     this.caption,
     this.decrementSemanticLabel = 'Decrease',
     this.incrementSemanticLabel = 'Increase',
+    this.holdToRepeat = false,
   });
 
   final String valueLabel;
@@ -26,6 +29,10 @@ class PPStepper extends StatelessWidget {
   final String? caption;
   final String decrementSemanticLabel;
   final String incrementSemanticLabel;
+  /// Flow 2 pre-start rail: "hold = repeat at --duration-fast"; Flow 4 Create
+  /// uses a stepper like the Flow 2 goal. Callbacks must clamp: the repeat
+  /// stops at the first tick that sees a null callback.
+  final bool holdToRepeat;
 
   @override
   Widget build(BuildContext context) {
@@ -44,6 +51,7 @@ class PPStepper extends StatelessWidget {
               icon: PPIcons.minus,
               onPressed: onDecrement,
               semanticLabel: decrementSemanticLabel,
+              holdToRepeat: holdToRepeat,
             ),
             const SizedBox(width: PPSpacing.s5),
             Text.rich(
@@ -71,6 +79,7 @@ class PPStepper extends StatelessWidget {
               icon: PPIcons.plus,
               onPressed: onIncrement,
               semanticLabel: incrementSemanticLabel,
+              holdToRepeat: holdToRepeat,
             ),
           ],
         ),
@@ -89,20 +98,53 @@ class PPStepper extends StatelessWidget {
   }
 }
 
-class _Circle extends StatelessWidget {
+class _Circle extends StatefulWidget {
   const _Circle({
     super.key,
     required this.icon,
     required this.onPressed,
     required this.semanticLabel,
+    required this.holdToRepeat,
   });
 
   final IconData icon;
   final VoidCallback? onPressed;
   final String semanticLabel;
+  final bool holdToRepeat;
+
+  @override
+  State<_Circle> createState() => _CircleState();
+}
+
+class _CircleState extends State<_Circle> {
+  Timer? _repeat;
+
+  void _startHold() {
+    widget.onPressed?.call();
+    _repeat?.cancel();
+    _repeat = Timer.periodic(PPMotion.fast, (_) {
+      // Re-read each tick: the callback turns null at a bound mid-hold.
+      final cb = widget.onPressed;
+      if (cb == null || !widget.holdToRepeat) return _endHold();
+      cb();
+    });
+  }
+
+  void _endHold() {
+    _repeat?.cancel();
+    _repeat = null;
+  }
+
+  @override
+  void dispose() {
+    _repeat?.cancel();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
+    final icon = widget.icon;
+    final onPressed = widget.onPressed;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final dark = theme.brightness == Brightness.dark;
@@ -111,7 +153,10 @@ class _Circle extends StatelessWidget {
     return PPPressable(
       enabled: enabled,
       onPressed: onPressed,
-      semanticLabel: semanticLabel,
+      onLongPressStart: widget.holdToRepeat ? _startHold : null,
+      onLongPressEnd: widget.holdToRepeat ? _endHold : null,
+      onLongPressCancel: widget.holdToRepeat ? _endHold : null,
+      semanticLabel: widget.semanticLabel,
       child: Container(
         width: PPSpacing.tapMin,
         height: PPSpacing.tapMin,

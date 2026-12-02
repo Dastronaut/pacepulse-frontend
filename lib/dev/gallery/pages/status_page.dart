@@ -24,6 +24,28 @@ class StatusGalleryPage extends StatelessWidget {
                 PPChip(label: 'Ad', shape: PPChipShape.tag),
               ]),
         ),
+        const GallerySection(
+          title: 'PPChip variants (flows)',
+          child: Wrap(
+              spacing: PPSpacing.s3,
+              runSpacing: PPSpacing.s3,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                PPChip(
+                    label: 'Paused',
+                    variant: PPChipVariant.warning,
+                    icon: PPIcons.pause),
+                PPChip(label: 'Sun 9:00', variant: PPChipVariant.neutral),
+                PPChip(label: 'New', variant: PPChipVariant.newItem),
+                PPChip(label: 'not synced', variant: PPChipVariant.notSynced),
+                PPChip.hrZone(zone: 1, label: 'Z1'),
+                PPChip.hrZone(zone: 2, label: 'Z2'),
+                PPChip.hrZone(zone: 3, label: 'Z3'),
+                PPChip.hrZone(zone: 4, label: 'Z4'),
+                PPChip.hrZone(zone: 5, label: 'Z5'),
+                PPChip.hrZone(zone: 4, label: 'Zone 4 · threshold'),
+              ]),
+        ),
         GallerySection(
           title: 'PPToast',
           child: Wrap(spacing: PPSpacing.s3, runSpacing: PPSpacing.s3,
