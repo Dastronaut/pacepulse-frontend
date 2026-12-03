@@ -71,6 +71,7 @@ abstract final class PPIcons {
   static const triangleAlert = LucideIcons.triangleAlert;
   static const heart = LucideIcons.heart;
   static const cloudOff = LucideIcons.cloudOff;
+  static const copy = LucideIcons.copy;
 
   static const eye = LucideIcons.eye;
   static const eyeOff = LucideIcons.eyeOff;
@@ -115,5 +116,6 @@ abstract final class PPIcons {
     eye,
     eyeOff,
     cloudOff,
+    copy,
   ];
 }
