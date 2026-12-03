@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme/theme.dart';
 import 'pages/actions_page.dart';
 import 'pages/auth_page.dart';
+import 'pages/composites_page.dart';
 import 'pages/data_page.dart';
 import 'pages/foundations_page.dart';
 import 'pages/home_page.dart';
@@ -29,6 +30,7 @@ final Map<String, WidgetBuilder> galleryPages = {
   'Wizard': (_) => const WizardGalleryPage(),
   'Home': (_) => const HomeGalleryPage(),
   'Routes': (_) => const RoutesGalleryPage(),
+  'Composites': (_) => const CompositesGalleryPage(),
 };
 
 class GalleryScreen extends StatefulWidget {
