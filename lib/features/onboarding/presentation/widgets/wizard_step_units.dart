@@ -5,7 +5,6 @@ import '../../../../core/theme/theme.dart';
 import '../../../../core/ui/ui.dart';
 import '../../domain/profile_draft.dart';
 import '../wizard_controller.dart';
-import 'wizard_field_label.dart';
 import 'wizard_step_scaffold.dart';
 
 class WizardStepUnits extends ConsumerStatefulWidget {
@@ -60,7 +59,7 @@ class _WizardStepUnitsState extends ConsumerState<WizardStepUnits> {
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const WizardFieldLabel(text: WizardCopy.unitsLabel),
+            const PPFieldLabel(text: WizardCopy.unitsLabel),
             const SizedBox(height: PPSpacing.s2),
             PPSegmentedControl(
               segments: const [
@@ -76,7 +75,7 @@ class _WizardStepUnitsState extends ConsumerState<WizardStepUnits> {
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const WizardFieldLabel(text: WizardCopy.weekStartLabel),
+            const PPFieldLabel(text: WizardCopy.weekStartLabel),
             const SizedBox(height: PPSpacing.s2),
             PPChoicePills(
               options: const [WizardCopy.weekMonday, WizardCopy.weekSunday],

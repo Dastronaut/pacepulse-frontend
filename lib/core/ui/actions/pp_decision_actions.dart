@@ -4,6 +4,7 @@ import '../../theme/theme.dart';
 import '../foundations/pp_icon.dart';
 import '../foundations/pp_motion_utils.dart';
 import '../foundations/pp_pressable.dart';
+import '../foundations/pp_switcher_layout.dart';
 import 'pp_button.dart';
 
 enum PPDecisionState { pending, accepted, declined }
@@ -97,28 +98,7 @@ class PPDecisionActions extends StatelessWidget {
 
     return AnimatedSwitcher(
       duration: ppReducedMotion(context) ? Duration.zero : PPMotion.base,
-      // Outgoing children must not stay tappable while they fade. Every slot
-      // is an IgnorePointer keyed like its entry, so a child that starts
-      // fading out is updated in place rather than re-inflated. Toggling
-      // back and forth within one fade repeats an entry key; only the newest
-      // entry keeps it, so sibling keys stay unique.
-      layoutBuilder: (current, previous) {
-        final newest = <Key?, Widget>{
-          for (final w in [...previous, ?current]) w.key: w,
-        };
-        return Stack(
-          alignment: alignment,
-          children: [
-            for (final p in previous)
-              IgnorePointer(
-                key: identical(newest[p.key], p) ? p.key : null,
-                child: p,
-              ),
-            if (current != null)
-              IgnorePointer(key: current.key, ignoring: false, child: current),
-          ],
-        );
-      },
+      layoutBuilder: ppSwitcherLayout(alignment: alignment),
       child: KeyedSubtree(key: ValueKey(state), child: child),
     );
   }

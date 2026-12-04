@@ -10,6 +10,7 @@ export 'foundations/pp_live_dot.dart';
 export 'foundations/pp_live_pulse.dart';
 export 'foundations/pp_spinner.dart';
 export 'foundations/pp_pinned_footer_layout.dart';
+export 'foundations/pp_switcher_layout.dart';
 export 'actions/pp_button.dart';
 export 'actions/pp_icon_button.dart';
 export 'actions/pp_fab.dart';

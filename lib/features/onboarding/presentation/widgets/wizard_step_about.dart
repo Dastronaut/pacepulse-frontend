@@ -5,7 +5,6 @@ import '../../../../core/theme/theme.dart';
 import '../../../../core/ui/ui.dart';
 import '../../domain/profile_draft.dart';
 import '../wizard_controller.dart';
-import 'wizard_field_label.dart';
 import 'wizard_step_scaffold.dart';
 
 class WizardStepAbout extends ConsumerStatefulWidget {
@@ -70,7 +69,7 @@ class _WizardStepAboutState extends ConsumerState<WizardStepAbout> {
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const WizardFieldLabel(text: WizardCopy.bodyLabel),
+            const PPFieldLabel(text: WizardCopy.bodyLabel),
             const SizedBox(height: PPSpacing.s2),
             PPChoicePills(
               options: _bodyOptions,

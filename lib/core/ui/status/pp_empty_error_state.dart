@@ -44,12 +44,14 @@ class PPErrorState extends StatelessWidget {
     required this.body,
     this.retryLabel = 'Try again',
     this.onRetry,
+    this.retrying = false,
   });
 
   final String title;
   final String body;
   final String retryLabel;
   final VoidCallback? onRetry;
+  final bool retrying;
 
   @override
   Widget build(BuildContext context) {
@@ -63,6 +65,7 @@ class PPErrorState extends StatelessWidget {
           : PPButton(
               label: retryLabel,
               variant: PPButtonVariant.secondary,
+              loading: retrying,
               onPressed: onRetry),
     );
   }
