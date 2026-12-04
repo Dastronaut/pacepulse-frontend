@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/theme.dart';
-
-const double _screenBottomPad = 28;
+import '../../../../core/ui/ui.dart';
 
 class WizardStepScaffold extends StatelessWidget {
   const WizardStepScaffold({
@@ -28,52 +27,32 @@ class WizardStepScaffold extends StatelessWidget {
     final scheme = theme.colorScheme;
     final pp = theme.extension<PPColors>()!;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Expanded(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.only(
-              top: PPSpacing.s3,
-              left: PPSpacing.s5,
-              right: PPSpacing.s5,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(
-                  overline.toUpperCase(),
-                  style: theme.textTheme.labelSmall!.copyWith(
-                    color: pp.onSurfaceFaint,
-                  ),
-                ),
-                const SizedBox(height: PPSpacing.s1),
-                Text(title, style: theme.textTheme.headlineMedium),
-                const SizedBox(height: PPSpacing.s1),
-                Text(
-                  body,
-                  style: theme.textTheme.bodySmall!.copyWith(
-                    color: scheme.onSurfaceVariant,
-                  ),
-                ),
-                for (final field in fields) ...[
-                  const SizedBox(height: PPSpacing.s4),
-                  field,
-                ],
-              ],
+    return PPPinnedFooterLayout(
+      footer: footer,
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            overline.toUpperCase(),
+            style: theme.textTheme.labelSmall!.copyWith(
+              color: pp.onSurfaceFaint,
             ),
           ),
-        ),
-        Padding(
-          padding: const EdgeInsets.only(
-            top: PPSpacing.s4,
-            left: PPSpacing.s5,
-            right: PPSpacing.s5,
-            bottom: _screenBottomPad,
+          const SizedBox(height: PPSpacing.s1),
+          Text(title, style: theme.textTheme.headlineMedium),
+          const SizedBox(height: PPSpacing.s1),
+          Text(
+            body,
+            style: theme.textTheme.bodySmall!.copyWith(
+              color: scheme.onSurfaceVariant,
+            ),
           ),
-          child: footer,
-        ),
-      ],
+          for (final field in fields) ...[
+            const SizedBox(height: PPSpacing.s4),
+            field,
+          ],
+        ],
+      ),
     );
   }
 }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/theme.dart';
 import 'pages/actions_page.dart';
+import 'pages/async_content_page.dart';
 import 'pages/auth_page.dart';
 import 'pages/composites_page.dart';
 import 'pages/data_page.dart';
@@ -30,6 +31,7 @@ final Map<String, WidgetBuilder> galleryPages = {
   'Wizard': (_) => const WizardGalleryPage(),
   'Home': (_) => const HomeGalleryPage(),
   'Routes': (_) => const RoutesGalleryPage(),
+  'Async content': (_) => const AsyncContentGalleryPage(),
   'Composites': (_) => const CompositesGalleryPage(),
 };
 
