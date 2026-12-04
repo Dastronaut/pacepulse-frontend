@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pacepulse/core/network/connectivity.dart';
 import 'package:pacepulse/core/presentation/async_refresh.dart';
 
 // Outside the notifier: invalidate builds a fresh instance each time.
@@ -30,6 +31,49 @@ ProviderContainer _container() {
   final container = ProviderContainer.test();
   container.listen(_probeProvider, (_, _) {});
   return container;
+}
+
+class _ReconnectProbe extends AsyncNotifier<int> with AsyncRefresh<int> {
+  @override
+  Future<int> build() {
+    reloadOnReconnect();
+    return initialFetch();
+  }
+
+  @override
+  Future<int> fetch() {
+    final completer = Completer<int>();
+    _fetches.add(completer);
+    return completer.future;
+  }
+}
+
+final _reconnectProvider =
+    AsyncNotifierProvider.autoDispose<_ReconnectProbe, int>(
+      _ReconnectProbe.new,
+      retry: noAutoRetry,
+    );
+
+(ProviderContainer, StreamController<bool>) _reconnectContainer() {
+  _fetches.clear();
+  final online = StreamController<bool>.broadcast();
+  addTearDown(online.close);
+  final container = ProviderContainer.test(
+    overrides: [connectivityProvider.overrideWith((ref) => online.stream)],
+  );
+  container.listen(_reconnectProvider, (_, _) {});
+  return (container, online);
+}
+
+Future<void> _emit(
+  WidgetTester tester,
+  StreamController<bool> online,
+  bool value,
+) async {
+  online.add(value);
+  // Duration.zero, not a bare pump: it also runs Riverpod's zero-delay
+  // refresh timer.
+  await tester.pump(Duration.zero);
 }
 
 void main() {
@@ -107,5 +151,93 @@ void main() {
 
     expect(await result, isTrue);
     expect(container.read(_probeProvider), const AsyncData(5));
+  });
+
+  testWidgets(
+    'reloadOnReconnect reloads an errored controller when the app comes back '
+    'online',
+    (tester) async {
+      final (container, online) = _reconnectContainer();
+      _fetches.first.completeError(Exception('offline'));
+      await tester.pump();
+      expect(container.read(_reconnectProvider), isA<AsyncError<int>>());
+
+      await _emit(tester, online, false);
+      await _emit(tester, online, true);
+      container.read(_reconnectProvider);
+
+      expect(_fetches, hasLength(2));
+      _fetches.last.complete(3);
+      await tester.pump(Duration.zero);
+      expect(container.read(_reconnectProvider), const AsyncData(3));
+    },
+  );
+
+  testWidgets('reloadOnReconnect leaves data alone', (tester) async {
+    final (container, online) = _reconnectContainer();
+    _fetches.first.complete(1);
+    await tester.pump();
+
+    await _emit(tester, online, false);
+    await _emit(tester, online, true);
+    container.read(_reconnectProvider);
+
+    expect(_fetches, hasLength(1));
+    expect(container.read(_reconnectProvider), const AsyncData(1));
+  });
+
+  testWidgets('reconnect during a reload does not stack a second load', (
+    tester,
+  ) async {
+    final (container, online) = _reconnectContainer();
+    _fetches.first.completeError(Exception('offline'));
+    await tester.pump();
+
+    container.invalidate(_reconnectProvider);
+    container.read(_reconnectProvider);
+    // The Retry load has started and is still pending before any emission,
+    // so a stacked reload would be a third fetch, not a coalesced second.
+    expect(_fetches, hasLength(2));
+    expect(_fetches.last.isCompleted, isFalse);
+    expect(container.read(_reconnectProvider).isLoading, isTrue);
+
+    await _emit(tester, online, false);
+    await _emit(tester, online, true);
+    container.read(_reconnectProvider);
+
+    expect(_fetches, hasLength(2));
+    _fetches.last.complete(2);
+    await tester.pump(Duration.zero);
+  });
+
+  testWidgets('the first online emission reloads nothing', (tester) async {
+    final (container, online) = _reconnectContainer();
+    _fetches.first.completeError(Exception('offline'));
+    await tester.pump();
+
+    await _emit(tester, online, true);
+    container.read(_reconnectProvider);
+
+    expect(_fetches, hasLength(1));
+  });
+
+  testWidgets('reconnect during a pull-to-refresh does not stack a second load', (
+    tester,
+  ) async {
+    final (container, online) = _reconnectContainer();
+    _fetches.first.completeError(Exception('offline'));
+    await tester.pump();
+    final notifier = container.read(_reconnectProvider.notifier);
+
+    final refreshed = notifier.refresh();
+    expect(_fetches, hasLength(2));
+    await _emit(tester, online, false);
+    await _emit(tester, online, true);
+    container.read(_reconnectProvider);
+
+    expect(_fetches, hasLength(2));
+    _fetches.last.complete(10);
+    expect(await refreshed, isTrue);
+    expect(container.read(_reconnectProvider), const AsyncData(10));
   });
 }

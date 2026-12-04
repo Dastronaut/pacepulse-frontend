@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../network/connectivity.dart';
+
 // Home's initial-timeout convention, Flow 1.
 const Duration initialLoadTimeout = Duration(seconds: 3);
 
@@ -19,13 +21,30 @@ mixin AsyncRefresh<T> on AnyNotifier<AsyncValue<T>, T> {
   /// as an error the user can retry.
   Future<T> initialFetch() => fetch().timeout(initialLoadTimeout);
 
+  /// For `build()`: reloads, as Retry does, when the app comes back online
+  /// while this controller shows an error. Data and in-flight loads are left
+  /// alone; after Retry the state is an error that is also loading, and a
+  /// pull-to-refresh never sets loading, so it is tracked apart.
+  void reloadOnReconnect() {
+    ref.listen(connectivityProvider, (previous, next) {
+      final reconnected = previous?.value == false && next.value == true;
+      final busy = state.isLoading || _refreshing;
+      if (reconnected && state.hasError && !busy) {
+        ref.invalidateSelf();
+      }
+    });
+  }
+
   Object? lastRefreshError;
+
+  bool _refreshing = false;
 
   /// Returns true on success. A failure records [lastRefreshError] and leaves
   /// [state] alone so existing data stays on screen.
   Future<bool> refresh() async {
     // Holds the autoDispose provider alive across the await.
     final link = ref.keepAlive();
+    _refreshing = true;
     try {
       final value = await fetch();
       lastRefreshError = null;
@@ -35,6 +54,7 @@ mixin AsyncRefresh<T> on AnyNotifier<AsyncValue<T>, T> {
       lastRefreshError = error;
       return false;
     } finally {
+      _refreshing = false;
       link.close();
     }
   }

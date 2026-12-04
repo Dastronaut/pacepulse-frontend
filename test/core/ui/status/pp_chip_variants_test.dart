@@ -131,7 +131,7 @@ void main() {
       expect([icon.icon, icon.color], [PPIcons.cloudOff, pp.onSurfaceFaint]);
     });
 
-    testWidgets('hrZone ($mode): zone colour, onPrimary text, case kept', (
+    testWidgets('hrZone ($mode): zone colour, zone ink text, case kept', (
       tester,
     ) async {
       for (var zone = 1; zone <= 5; zone++) {
@@ -148,7 +148,7 @@ void main() {
         );
         expect(
           tester.widget<Text>(find.text('Zone $zone · threshold')).style!.color,
-          scheme.onPrimary,
+          pp.onHrZones[zone - 1],
         );
       }
     });

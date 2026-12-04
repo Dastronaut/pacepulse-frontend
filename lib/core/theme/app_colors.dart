@@ -133,6 +133,11 @@ class PPColors extends ThemeExtension<PPColors> {
     required this.hrZone3,
     required this.hrZone4,
     required this.hrZone5,
+    required this.onHrZone1,
+    required this.onHrZone2,
+    required this.onHrZone3,
+    required this.onHrZone4,
+    required this.onHrZone5,
     required this.ringMove,
     required this.ringExercise,
     required this.ringSteps,
@@ -190,6 +195,13 @@ class PPColors extends ThemeExtension<PPColors> {
   final Color hrZone4;
   final Color hrZone5;
 
+  /// HR-zone chip ink, ≥4.5:1 on its zone (T8, --on-hr-zone-N).
+  final Color onHrZone1;
+  final Color onHrZone2;
+  final Color onHrZone3;
+  final Color onHrZone4;
+  final Color onHrZone5;
+
   final Color ringMove;
   final Color ringExercise;
   final Color ringSteps;
@@ -216,6 +228,8 @@ class PPColors extends ThemeExtension<PPColors> {
 
   /// Convenience views for indexed access (zones, chart series).
   List<Color> get hrZones => [hrZone1, hrZone2, hrZone3, hrZone4, hrZone5];
+  List<Color> get onHrZones =>
+      [onHrZone1, onHrZone2, onHrZone3, onHrZone4, onHrZone5];
   List<Color> get chartSeries => [chart1, chart2, chart3, chart4, chart5];
 
   static const dark = PPColors(
@@ -240,6 +254,11 @@ class PPColors extends ThemeExtension<PPColors> {
     hrZone3: Color(0xFFFFD24A),
     hrZone4: Color(0xFFFF9B51),
     hrZone5: Color(0xFFEF5A2B),
+    onHrZone1: Color(0xFF25343F),
+    onHrZone2: Color(0xFF25343F),
+    onHrZone3: Color(0xFF25343F),
+    onHrZone4: Color(0xFF25343F),
+    onHrZone5: Color(0xFF16212B),
     ringMove: Color(0xFFFF9B51),
     ringExercise: Color(0xFF21C7D6),
     ringSteps: Color(0xFFC36BE6),
@@ -290,6 +309,11 @@ class PPColors extends ThemeExtension<PPColors> {
     hrZone3: Color(0xFFC98A00),
     hrZone4: Color(0xFFE5811F),
     hrZone5: Color(0xFFD23E12),
+    onHrZone1: Color(0xFF16212B),
+    onHrZone2: Color(0xFF16212B),
+    onHrZone3: Color(0xFF16212B),
+    onHrZone4: Color(0xFF16212B),
+    onHrZone5: Color(0xFFFFFFFF),
     ringMove: Color(0xFFE5811F),
     ringExercise: Color(0xFF0E97A4),
     ringSteps: Color(0xFF9B4FC9),
@@ -344,6 +368,11 @@ class PPColors extends ThemeExtension<PPColors> {
     Color? hrZone3,
     Color? hrZone4,
     Color? hrZone5,
+    Color? onHrZone1,
+    Color? onHrZone2,
+    Color? onHrZone3,
+    Color? onHrZone4,
+    Color? onHrZone5,
     Color? ringMove,
     Color? ringExercise,
     Color? ringSteps,
@@ -383,6 +412,11 @@ class PPColors extends ThemeExtension<PPColors> {
       hrZone3: hrZone3 ?? this.hrZone3,
       hrZone4: hrZone4 ?? this.hrZone4,
       hrZone5: hrZone5 ?? this.hrZone5,
+      onHrZone1: onHrZone1 ?? this.onHrZone1,
+      onHrZone2: onHrZone2 ?? this.onHrZone2,
+      onHrZone3: onHrZone3 ?? this.onHrZone3,
+      onHrZone4: onHrZone4 ?? this.onHrZone4,
+      onHrZone5: onHrZone5 ?? this.onHrZone5,
       ringMove: ringMove ?? this.ringMove,
       ringExercise: ringExercise ?? this.ringExercise,
       ringSteps: ringSteps ?? this.ringSteps,
@@ -430,6 +464,11 @@ class PPColors extends ThemeExtension<PPColors> {
       hrZone3: Color.lerp(hrZone3, other.hrZone3, t)!,
       hrZone4: Color.lerp(hrZone4, other.hrZone4, t)!,
       hrZone5: Color.lerp(hrZone5, other.hrZone5, t)!,
+      onHrZone1: Color.lerp(onHrZone1, other.onHrZone1, t)!,
+      onHrZone2: Color.lerp(onHrZone2, other.onHrZone2, t)!,
+      onHrZone3: Color.lerp(onHrZone3, other.onHrZone3, t)!,
+      onHrZone4: Color.lerp(onHrZone4, other.onHrZone4, t)!,
+      onHrZone5: Color.lerp(onHrZone5, other.onHrZone5, t)!,
       ringMove: Color.lerp(ringMove, other.ringMove, t)!,
       ringExercise: Color.lerp(ringExercise, other.ringExercise, t)!,
       ringSteps: Color.lerp(ringSteps, other.ringSteps, t)!,

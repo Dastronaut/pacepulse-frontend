@@ -448,7 +448,10 @@ void main() {
           ),
         );
         expect(
-          tester.getSemantics(find.byType(PPButton)),
+          // PPButton's outermost render object is its PPTapTarget, which owns
+          // no node; Focus's Semantics box below it does.
+          tester.getSemantics(find.descendant(
+              of: find.byType(PPButton), matching: find.byType(Focus))),
           isSemantics(
             isButton: true,
             isEnabled: true,

@@ -186,7 +186,7 @@ class PPChip extends StatelessWidget {
         leading = PPIcon(PPIcons.cloudOff, size: PPIconSize.s20, color: fg);
       case PPChipVariant.hrZone:
         bg = pp.hrZones[zone! - 1];
-        fg = scheme.onPrimary;
+        fg = pp.onHrZones[zone! - 1];
         padding = const EdgeInsets.symmetric(vertical: 4, horizontal: 14);
         style = theme.textTheme.labelMedium!.copyWith(
           fontWeight: FontWeight.w700,

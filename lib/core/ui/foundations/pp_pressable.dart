@@ -29,19 +29,19 @@ class PPPressable extends StatefulWidget {
 
   /// Press-and-hold begin/end/cancel, for hold-to-repeat controls. Callers
   /// passing none of the three are unaffected. Opting in adds a long-press
-  /// recognizer: it cancels the tap highlight once the hold is accepted and
-  /// exposes a long-press semantics action. A pointer cancel after
-  /// acceptance (e.g. a route push mid-hold) fires [onLongPressCancel], never
-  /// [onLongPressEnd].
+  /// recognizer: the press scale and highlight last through an accepted hold
+  /// until release or cancel, and a long-press semantics action is exposed.
+  /// A pointer cancel after acceptance (e.g. a route push mid-hold) fires
+  /// [onLongPressCancel], never [onLongPressEnd].
   final VoidCallback? onLongPressStart;
   final VoidCallback? onLongPressEnd;
   final VoidCallback? onLongPressCancel;
   final bool enabled;
   final String? semanticLabel;
 
-  /// Fires true on tap-down, false on up/cancel — lets composites (workout
-  /// card, chips) swap fills while pressed without owning gesture state
-  /// themselves.
+  /// Fires true on tap-down, false on up/cancel or when disabled mid-press —
+  /// lets composites (workout card, chips) swap fills while pressed without
+  /// owning gesture state themselves.
   final ValueChanged<bool>? onHighlightChanged;
 
   @override
@@ -49,20 +49,52 @@ class PPPressable extends StatefulWidget {
 }
 
 class _PPPressableState extends State<PPPressable> {
-  bool _down = false;
+  // Tracked apart because accepting a hold cancels the tap; the press shows
+  // while either is down, whichever callback lands first.
+  bool _tapDown = false;
+  bool _holdDown = false;
+
+  bool get _down => _tapDown || _holdDown;
 
   bool get _interactive =>
       widget.enabled &&
       (widget.onPressed != null || widget.onLongPress != null);
 
-  void _setDown(bool v) {
-    if (_down == v) return;
-    setState(() => _down = v);
-    widget.onHighlightChanged?.call(v);
+  bool get _holds => widget.enabled && widget.onLongPressStart != null;
+
+  void _update({bool? tap, bool? hold}) {
+    final nextTap = tap ?? _tapDown;
+    final nextHold = hold ?? _holdDown;
+    if (nextTap == _tapDown && nextHold == _holdDown) return;
+    final was = _down;
+    setState(() {
+      _tapDown = nextTap;
+      _holdDown = nextHold;
+    });
+    if (_down != was) widget.onHighlightChanged?.call(_down);
+  }
+
+  @override
+  void didUpdateWidget(PPPressable oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // Losing a recognizer mid-press disposes it during this build, and its
+    // cancel callback then lands in _update. Clear the flag it owned first so
+    // that call is a no-op, and tell the owner after the frame.
+    final was = _down;
+    if (!_interactive) _tapDown = false;
+    if (!_holds) _holdDown = false;
+    if (was && !_down) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && !_down) widget.onHighlightChanged?.call(false);
+      });
+    }
   }
 
   @override
   Widget build(BuildContext context) {
+    // Captured now: a recognizer disposed mid-build still holds these.
+    final PPPressable(:onLongPressStart, :onLongPressEnd, :onLongPressCancel) =
+        widget;
     return PPTapTarget(
       child: Semantics(
         // Material convention: a disabled control keeps its button role
@@ -75,18 +107,30 @@ class _PPPressableState extends State<PPPressable> {
         label: widget.semanticLabel,
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
-          onTapDown: _interactive ? (_) => _setDown(true) : null,
-          onTapCancel: _interactive ? () => _setDown(false) : null,
-          onTapUp: _interactive ? (_) => _setDown(false) : null,
+          onTapDown: _interactive ? (_) => _update(tap: true) : null,
+          onTapCancel: _interactive ? () => _update(tap: false) : null,
+          onTapUp: _interactive ? (_) => _update(tap: false) : null,
           onTap: widget.enabled ? widget.onPressed : null,
           onLongPress: widget.enabled ? widget.onLongPress : null,
-          onLongPressStart: widget.enabled && widget.onLongPressStart != null
-              ? (_) => widget.onLongPressStart!()
+          onLongPressStart: _holds
+              ? (_) {
+                  _update(hold: true);
+                  onLongPressStart!();
+                }
               : null,
-          onLongPressEnd: widget.enabled && widget.onLongPressEnd != null
-              ? (_) => widget.onLongPressEnd!()
+          onLongPressEnd: _holds || (widget.enabled && onLongPressEnd != null)
+              ? (_) {
+                  _update(hold: false);
+                  onLongPressEnd?.call();
+                }
               : null,
-          onLongPressCancel: widget.enabled ? widget.onLongPressCancel : null,
+          onLongPressCancel:
+              _holds || (widget.enabled && onLongPressCancel != null)
+                  ? () {
+                      _update(hold: false);
+                      onLongPressCancel?.call();
+                    }
+                  : null,
           child: AnimatedScale(
             scale: _down ? 0.97 : 1.0,
             duration: PPMotion.instant,
