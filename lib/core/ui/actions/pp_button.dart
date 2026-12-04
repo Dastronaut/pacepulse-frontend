@@ -81,13 +81,17 @@ class _PPButtonState extends State<PPButton> {
             : scheme.onPrimary.withValues(alpha: dark ? 0.55 : 0.45);
       case PPButtonVariant.secondary:
         bg = _pressed ? scheme.surfaceContainerHigh : null;
-        fg = _enabled ? scheme.onSurface : pp.onSurfaceDisabled;
+        fg = _enabled || widget.loading
+            ? scheme.onSurface
+            : pp.onSurfaceDisabled;
         border = Border.all(
-            color: _enabled ? scheme.outline : scheme.outlineVariant,
+            color: _enabled || widget.loading
+                ? scheme.outline
+                : scheme.outlineVariant,
             width: PPBorders.regular);
       case PPButtonVariant.ghost:
         bg = _pressed ? scheme.primaryContainer : null;
-        fg = _enabled ? pp.accentText : pp.onSurfaceDisabled;
+        fg = _enabled || widget.loading ? pp.accentText : pp.onSurfaceDisabled;
       case PPButtonVariant.danger:
         bg = !_enabled && !widget.loading
             ? pp.errorDisabled
@@ -121,7 +125,7 @@ class _PPButtonState extends State<PPButton> {
             ],
           );
 
-    return Focus(
+    final button = Focus(
       onFocusChange: (f) => setState(() => _focused = f),
       child: Container(
         decoration: ShapeDecoration(
@@ -154,5 +158,7 @@ class _PPButtonState extends State<PPButton> {
         ),
       ),
     );
+    // Outermost, so the focus-ring padding can't clip the 44 px hit area.
+    return PPTapTarget(child: button);
   }
 }

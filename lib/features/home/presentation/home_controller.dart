@@ -11,7 +11,10 @@ part 'home_controller.g.dart';
 @Riverpod(retry: noAutoRetry)
 class HomeController extends _$HomeController with AsyncRefresh<HomeSummary> {
   @override
-  Future<HomeSummary> build() => initialFetch();
+  Future<HomeSummary> build() {
+    reloadOnReconnect();
+    return initialFetch();
+  }
 
   @override
   Future<HomeSummary> fetch() => ref.read(homeRepositoryProvider).load();
